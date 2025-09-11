@@ -1,7 +1,60 @@
+import { useState } from "react";
+import axios from "axios";
+import toast, { Toaster } from "react-hot-toast";
 import { Helmet } from "react-helmet-async";
 import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from "react-icons/fa";
 
 export default function ContactSection() {
+  const [formData, setFormData] = useState({
+    fullName: "",
+    EmailorphoneNo: "",
+    CompanyName: "",
+    Message: "",
+  });
+
+  const [loading, setLoading] = useState(false);
+
+  // Handle input change
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  // Submit form
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      const response = await axios.post(
+        "https://schoolcommunication-gmdtekepd3g3ffb9.canadacentral-01.azurewebsites.net/api/postMSMSForm/bioPlastic01",
+        formData,
+        {
+          headers: {
+            Authorization: `Bearer 123`,
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      if (response.status === 200 || response.status === 201) {
+        toast.success("Message sent successfully 🎉");
+        setFormData({
+          fullName: "",
+          EmailorphoneNo: "",
+          CompanyName: "",
+          Message: "",
+        });
+      } else {
+        toast.error("Something went wrong, please try again ❌");
+      }
+    } catch (error) {
+      toast.error("Failed to send message 🚨");
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <>
       <Helmet>
@@ -11,6 +64,10 @@ export default function ContactSection() {
           content="Get in touch with Envisol Bio for eco-friendly packaging solutions."
         />
       </Helmet>
+
+      {/* Toaster for notifications */}
+      <Toaster position="top-center" reverseOrder={false} />
+
       <section
         id="contact"
         className="py-20 px-6 md:px-16 lg:px-24 bg-green-50 relative"
@@ -63,7 +120,7 @@ export default function ContactSection() {
               </div>
             </div>
 
-            {/* Map Embed */}
+            {/* Map */}
             <div className="w-full h-64 rounded-lg overflow-hidden shadow-lg">
               <iframe
                 title="Google Map"
@@ -87,32 +144,49 @@ export default function ContactSection() {
               with us today.
             </p>
 
-            <form className="space-y-4">
+            <form className="space-y-4" onSubmit={handleSubmit}>
               <input
                 type="text"
+                name="fullName"
+                value={formData.fullName}
+                onChange={handleChange}
                 placeholder="Name"
-                className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
-              />
-              <input
-                type="email"
-                placeholder="Email"
+                required
                 className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
               />
               <input
                 type="text"
+                name="EmailorphoneNo"
+                value={formData.EmailorphoneNo}
+                onChange={handleChange}
+                placeholder="Email or Phone"
+                required
+                className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
+              />
+              <input
+                type="text"
+                name="CompanyName"
+                value={formData.CompanyName}
+                onChange={handleChange}
                 placeholder="Company Name"
                 className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
               />
               <textarea
                 rows="4"
+                name="Message"
+                value={formData.Message}
+                onChange={handleChange}
                 placeholder="Message"
+                required
                 className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
               ></textarea>
+
               <button
                 type="submit"
-                className="w-full bg-green-600 text-white py-3 rounded-lg font-medium hover:bg-green-700 transition duration-300"
+                disabled={loading}
+                className="w-full bg-green-600 text-white py-3 rounded-lg font-medium hover:bg-green-700 transition duration-300 disabled:opacity-70 disabled:cursor-not-allowed"
               >
-                Send
+                {loading ? "Sending..." : "Send"}
               </button>
             </form>
           </div>

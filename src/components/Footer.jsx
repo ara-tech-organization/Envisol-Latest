@@ -8,6 +8,7 @@ import {
   FaTwitter,
 } from "react-icons/fa";
 import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
@@ -39,32 +40,32 @@ const Footer = () => {
           <h3 className="text-lg font-semibold text-white mb-4">Quick Links</h3>
           <ul className="space-y-3">
             <li>
-              <a href="/" className="hover:text-green-400 transition">
+              <Link to="/" className="hover:text-green-400 transition">
                 Home
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/about" className="hover:text-green-400 transition">
+              <Link to="/about" className="hover:text-green-400 transition">
                 About Us
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/products" className="hover:text-green-400 transition">
+              <Link to="/products" className="hover:text-green-400 transition">
                 Products
-              </a>
+              </Link>
             </li>
             <li>
-              <a
-                href="/sustainability"
+              <Link
+                to="/sustainability"
                 className="hover:text-green-400 transition"
               >
                 Sustainability
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/contact" className="hover:text-green-400 transition">
+              <Link to="/contact" className="hover:text-green-400 transition">
                 Contact Us
-              </a>
+              </Link>
             </li>
           </ul>
         </div>
