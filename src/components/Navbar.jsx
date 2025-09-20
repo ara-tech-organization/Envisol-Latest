@@ -1,13 +1,18 @@
 import React, { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { assets } from "../assets/assets";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
 
-  const linkClasses = ({ isActive }) =>
+  // Function to check if current path is active
+  const isActive = (path) => location.pathname === path;
+
+  // Link style with active check
+  const linkClasses = (path) =>
     `cursor-pointer transition-colors duration-300 ${
-      isActive
+      isActive(path)
         ? "text-green-400 font-semibold"
         : "text-white hover:text-gray-400"
     }`;
@@ -16,36 +21,42 @@ const Navbar = () => {
     <>
       <div className="w-full fixed top-0 left-0 z-50 bg-black shadow-md">
         <div className="container mx-auto flex justify-between items-center py-4 px-6 md:px-20 lg:px-32">
-          <a href="/">
+          <Link to="/">
             <img src="/envisolbio-logo.png" alt="Envisol Bio" width={70} />
-          </a>
+          </Link>
 
           <ul className="hidden md:flex gap-7 font-medium">
-            <NavLink to="/" className={linkClasses}>
+            <Link to="/" className={linkClasses("/")}>
               Home
-            </NavLink>
-            <NavLink to="/about" className={linkClasses}>
+            </Link>
+            <Link to="/about" className={linkClasses("/about")}>
               About Us
-            </NavLink>
-            <NavLink to="/products" className={linkClasses}>
+            </Link>
+            <Link to="/products" className={linkClasses("/products")}>
               Products
-            </NavLink>
-            <NavLink to="/certificate" className={linkClasses}>
+            </Link>
+            <Link to="/certificate" className={linkClasses("/certificate")}>
               Certificate
-            </NavLink>
-            <NavLink to="/sustainability" className={linkClasses}>
+            </Link>
+            <Link to="/segment" className={linkClasses("/segment")}>
+              Segment
+            </Link>
+            <Link
+              to="/sustainability"
+              className={linkClasses("/sustainability")}
+            >
               Sustainability
-            </NavLink>
-            <NavLink to="/contact" className={linkClasses}>
+            </Link>
+            <Link to="/contact" className={linkClasses("/contact")}>
               Contact Us
-            </NavLink>
+            </Link>
           </ul>
 
-          <NavLink to="/enquire" className="cursor-pointer">
+          <Link to="/enquire" className="cursor-pointer">
             <button className="hidden md:block bg-white px-8 py-2 rounded-full">
               Enquire Now
             </button>
-          </NavLink>
+          </Link>
 
           <img
             src={assets.menu_icon}
@@ -56,6 +67,7 @@ const Navbar = () => {
         </div>
       </div>
 
+      {/* Mobile Menu */}
       <div
         className={`md:hidden fixed top-0 right-0 w-full h-full bg-black transition-transform duration-300 z-50 ${
           menuOpen ? "translate-x-0" : "translate-x-full"
@@ -73,48 +85,55 @@ const Navbar = () => {
         </div>
 
         <ul className="flex flex-col items-center gap-6 mt-5 px-5 text-lg font-medium text-white">
-          <NavLink
+          <Link
             to="/"
-            className={linkClasses}
+            className={linkClasses("/")}
             onClick={() => setMenuOpen(false)}
           >
             Home
-          </NavLink>
-          <NavLink
+          </Link>
+          <Link
             to="/about"
-            className={linkClasses}
+            className={linkClasses("/about")}
             onClick={() => setMenuOpen(false)}
           >
             About Us
-          </NavLink>
-          <NavLink
+          </Link>
+          <Link
             to="/products"
-            className={linkClasses}
+            className={linkClasses("/products")}
             onClick={() => setMenuOpen(false)}
           >
             Products
-          </NavLink>
-          <NavLink
+          </Link>
+          <Link
             to="/certificate"
-            className={linkClasses}
+            className={linkClasses("/certificate")}
             onClick={() => setMenuOpen(false)}
           >
             Certificate
-          </NavLink>
-          <NavLink
+          </Link>
+          <Link
+            to="/segment"
+            className={linkClasses("/segment")}
+            onClick={() => setMenuOpen(false)}
+          >
+            Segment
+          </Link>
+          <Link
             to="/sustainability"
-            className={linkClasses}
+            className={linkClasses("/sustainability")}
             onClick={() => setMenuOpen(false)}
           >
             Sustainability
-          </NavLink>
-          <NavLink
+          </Link>
+          <Link
             to="/contact"
-            className={linkClasses}
+            className={linkClasses("/contact")}
             onClick={() => setMenuOpen(false)}
           >
             Contact Us
-          </NavLink>
+          </Link>
         </ul>
       </div>
 

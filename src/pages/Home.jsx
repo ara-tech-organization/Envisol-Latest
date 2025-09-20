@@ -1,4 +1,4 @@
-import React from "react";
+import React,{ useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
   FaLeaf,
@@ -10,6 +10,8 @@ import {
 import { Helmet } from "react-helmet-async";
 import FeaturedProducts from "../components/FeaturedProducts";
 import { Link } from "react-router-dom";
+import PopupModal from "../components/PopupModal";
+
 
 
 // Key Highlights Data
@@ -45,6 +47,15 @@ const productsHighlights = [
 ];
 
 const Home = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // Show popup automatically after 2 seconds
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsModalOpen(true);
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, []);
   return (
     <>
       <Helmet>
@@ -355,6 +366,7 @@ const Home = () => {
           </motion.div>
         </div>
       </section>
+      <PopupModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </>
   );
 };
