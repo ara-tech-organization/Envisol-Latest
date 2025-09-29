@@ -59,10 +59,10 @@ const Home = () => {
   return (
     <>
       <Helmet>
-        <title>Home - Envisol Bio</title>
+        <title>🌍 Envisol Bio Plast – Eco Innovation in Action</title>
         <meta
           name="description"
-          content="Envisol Bio - Innovating sustainable and eco-friendly solutions."
+          content="From packaging to daily-use products, Envisol Bio Plast creates safe, sustainable, and innovative bioplastic solutions that protect both people and the planet."
         />
       </Helmet>
 
